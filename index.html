@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Unsubscribed - CredFlow</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 20px;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+      background: #E9EBF7;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      box-sizing: border-box;
+    }
+    .card {
+      background: #ffffff;
+      border-radius: 16px;
+      padding: 40px 28px;
+      max-width: 440px;
+      width: 100%;
+      text-align: center;
+      box-shadow: 0 10px 25px rgba(19, 31, 153, 0.1);
+    }
+    .icon {
+      width: 64px;
+      height: 64px;
+      background: #dcfce7;
+      color: #16a34a;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 32px;
+      margin-bottom: 18px;
+    }
+    h1 {
+      color: #111A5E;
+      font-size: 24px;
+      margin: 0 0 10px;
+    }
+    p {
+      color: #5B6487;
+      font-size: 15px;
+      line-height: 1.6;
+      margin: 0;
+    }
+    .email-badge {
+      display: inline-block;
+      margin-top: 16px;
+      padding: 6px 14px;
+      background: #F3F4FC;
+      color: #131F99;
+      border-radius: 20px;
+      font-size: 13px;
+      font-weight: 600;
+      word-break: break-all;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <div class="icon">✓</div>
+    <h1>Successfully Unsubscribed!</h1>
+    <p>You have been removed from our promotional mailing list and will no longer receive these emails from CredFlow.</p>
+    <div id="emailBox" class="email-badge" style="display:none;"></div>
+  </div>
+  <script>
+    const params = new URLSearchParams(window.location.search);
+    const email = params.get("email");
+    if (email) {
+      const box = document.getElementById("emailBox");
+      box.textContent = email;
+      box.style.display = "inline-block";
+    }
+  </script>
+</body>
+</html>
